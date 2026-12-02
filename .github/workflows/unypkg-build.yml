@@ -11,6 +11,10 @@ on:
         description: "Branch/ref of unypkg/unypkg to use"
         type: string
         default: "test"
+      publish_fruits:
+        description: "Publish split -dev/-doc/.tar.zst release to unypkg/fruits"
+        type: boolean
+        default: false
 
 env:
   UNY_AUTO_PAT: ${{ secrets.UNY_AUTO_PAT }}
@@ -44,6 +48,8 @@ jobs:
             GH_TOKEN="$GH_TOKEN" \
             UNY_TEST_MODE="$UNY_TEST_MODE" \
             UNY_TEST_REPO="$UNY_TEST_REPO" \
+            UNY_FRUITS_REPO="unypkg/fruits" \
+            UNY_PUBLISH_FRUITS="${{ inputs.publish_fruits && 'yes' || 'no' }}" \
             UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
             UNY_PHP_SERIES="$UNY_PHP_SERIES" \
             UNY_ARTIFACT_DIR="$PWD/artifacts" \
