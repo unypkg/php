@@ -7,7 +7,7 @@ smallver="${UNY_PHP_SERIES:-8.4}"
 tag_filter="php-${smallver}[0-9.]*$"
 gitdepth="--depth=1"
 
-UNY_BDEPS=(
+uny_bdeps=(
     "glibc" "linux-api-headers" "gcc" "pkgconf" "autoconf" "bison"
     "zlib" "bzip2" "gmp" "readline" "gettext"
     "openssl" "re2c" "icu" "curl" "libpng" "libwebp" "libjpeg-turbo"
